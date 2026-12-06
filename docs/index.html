@@ -1771,9 +1771,14 @@
 
   // Historial siempre de más reciente a más antiguo. Empate por fecha se
   // rompe con __row (fila real en la hoja) — la más nueva agregada gana.
+  // Lo que NO tiene fecha (ej. una cuota de bond "pendiente de fijar fecha")
+  // va ARRIBA de todo, para no perderlo de vista.
   function sortHistoryDesc(arr) {
     arr.sort(function (a, b) {
-      var d = dateSortValue(b['Date']) - dateSortValue(a['Date']);
+      var da = dateSortValue(a['Date']), db = dateSortValue(b['Date']);
+      var ua = da === -Infinity, ub = db === -Infinity;
+      if (ua !== ub) return ua ? -1 : 1;
+      var d = ua ? 0 : db - da;
       return d !== 0 ? d : (b.__row || 0) - (a.__row || 0);
     });
   }
@@ -1813,8 +1818,10 @@
     var url = cfg.url + '?secret=' + encodeURIComponent(cfg.secret) + '&full=1';
     return fetch(url).then(function (r) { return r.json(); }).then(function (res) {
       if (res.ok) {
-        historyTenants = res.recent['Tenants'] || [];
-        historyExpenses = res.recent['Expenses'] || [];
+        // Filas sin monto = registros borrados (o espacios en blanco): no se muestran.
+        var hasAmount = function (r) { return r['Amount'] !== '' && r['Amount'] != null; };
+        historyTenants = (res.recent['Tenants'] || []).filter(hasAmount);
+        historyExpenses = (res.recent['Expenses'] || []).filter(hasAmount);
         // "To Landlord" trae filas futuras precargadas con el monto vacío
         // (para que appendRow las complete en vez de duplicar) — no son
         // pagos reales todavía, no deben aparecer en el historial.
