@@ -16,17 +16,17 @@ Esto conecta la app web con tu planilla real. Se hace una sola vez, toma ~5 minu
 8. Click **Implementar**. Google te va a pedir autorizar permisos la primera vez — acepta (es tu propia planilla, es seguro).
 9. Copia la **URL de la aplicación web** que te muestra al final (termina en `/exec`). Esa es la URL que vas a pegar en la app web, en la pantalla de configuración inicial.
 
-## El secreto compartido
+## La clave (secreto compartido)
 
-El archivo `Code.gs` ya trae un secreto único generado para ti:
+La clave **no está escrita en el código** (este repo es público). Vive en **Script Properties** del proyecto de Apps Script, con el nombre `SECRET`.
 
-```
-5EGVxQhUJ2RsQ10dFUEkHAuM
-```
+Para crearla o cambiarla:
 
-La app web ya viene con este mismo valor precargado — no tienes que hacer nada, a menos que quieras cambiarlo. Si lo cambias en un lado, cámbialo también en el otro (en `Code.gs` la constante `SECRET`, y en la app web en Configuración).
+1. En el editor de Apps Script, elige la función `generarClaveNueva` y toca **Ejecutar**.
+2. En el registro de ejecución aparece un **link de configuración**. Ábrelo una vez en cada teléfono o iPad: la app queda conectada sola. No lo compartas.
+3. La clave anterior deja de funcionar en ese momento.
 
-**Nota de seguridad honesta:** este secreto viaja dentro del código de la app web, que es pública (GitHub Pages). No es una protección fuerte — es solo una barrera contra que alguien encuentre la URL por accidente y escriba datos random. Para este uso (una planilla de arriendo personal, no información sensible de terceros) es una relación costo/beneficio razonable. Si en algún momento quieres algo más serio, la alternativa es exigir login de Google en el Web App ("Cualquier usuario con cuenta de Google") y validar el email del que llama dentro del script.
+Si el servidor no tiene clave configurada, responde "Falta configurar la clave en el servidor".
 
 ## Si necesitas volver a desplegar después de editar `Code.gs`
 
@@ -34,10 +34,10 @@ Cada vez que cambies el código: **Implementar → Administrar implementaciones 
 
 ## Cómo probar que quedó bien
 
-Con la URL ya copiada, puedes probar desde el navegador (reemplaza `TU_URL` y pega el secreto):
+Con la URL ya copiada, puedes probar desde el navegador (reemplaza `TU_URL` y `TU_CLAVE`):
 
 ```
-TU_URL?secret=5EGVxQhUJ2RsQ10dFUEkHAuM&recent=3
+TU_URL?secret=TU_CLAVE&recent=3
 ```
 
 Si responde con JSON (`{"ok":true,"recent":{...}}`) en vez de un error de Google, quedó bien desplegado.

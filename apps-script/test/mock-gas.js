@@ -124,7 +124,19 @@ function buildSandbox(ss, opts) {
       return fmt.replace('dd', dd).replace('MM', mm).replace('yyyy', yyyy).replace('yy', yy);
     },
     base64Decode(b64) { return Buffer.from(b64, 'base64'); },
-    newBlob(bytes, mimeType, name) { return { bytes, mimeType, name }; },
+    newBlob(bytes, mimeType, name) {
+      const blob = {
+        bytes: typeof bytes === 'string' ? Buffer.from(bytes) : bytes, mimeType, name,
+        getAs(m) { return Object.assign({}, blob, { mimeType: m, sourceHtml: String(bytes) }); },
+        setName(n) { this.name = n; return this; },
+        getBytes() { return this.bytes; }
+      };
+      return blob;
+    },
+    base64Encode(b) { return Buffer.from(b).toString('base64'); },
+    DigestAlgorithm: { SHA_256: 'sha256' },
+    computeDigest(alg, s) { return Array.from(require('crypto').createHash('sha256').update(String(s)).digest()); },
+    base64EncodeWebSafe(bytes) { return Buffer.from(bytes).toString('base64url'); },
     getUuid() { return 'test-uuid-' + Math.random().toString(36).slice(2, 10); }
   };
 
@@ -148,8 +160,40 @@ function buildSandbox(ss, opts) {
     }
   };
 
+  // Calendar simulado: guarda los eventos creados en __calendarLog.
+  const calendarLog = [];
+  const calendarNames = opts.calendars || ['Room 1', 'Room 2'];
+  const CalendarApp = {
+    EventTransparency: { TRANSPARENT: 'TRANSPARENT' },
+    getCalendarsByName(name) {
+      if (calendarNames.indexOf(name) === -1) return [];
+      return [{
+        getName: () => name,
+        createAllDayEvent(title, start, end, options) {
+          const ev = { calendar: name, title, start, end, description: (options || {}).description, transparency: null };
+          calendarLog.push(ev);
+          return { getId: () => 'ev' + calendarLog.length, setTransparency(t) { ev.transparency = t; } };
+        }
+      }];
+    }
+  };
+
+  // Script Properties simuladas (clave secreta, marcas de "ya aplicado").
+  const props = Object.assign({}, opts.scriptProperties || { SECRET: 'clave-de-prueba' });
+  const PropertiesService = {
+    getScriptProperties() {
+      return {
+        getProperty: (k) => (k in props ? props[k] : null),
+        setProperty: (k, v) => { props[k] = String(v); }
+      };
+    }
+  };
+
+  const ScriptApp = { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/PRUEBA/exec' }) };
+
   const sandbox = {
-    SpreadsheetApp, Utilities, ContentService, Session, DriveApp, LockService,
+    SpreadsheetApp, ScriptApp, Utilities, ContentService, Session, DriveApp, LockService, CalendarApp, PropertiesService,
+    __calendarLog: calendarLog,
     console, Object, Number, String, Math, Date, JSON, Array,
     __driveLog: driveLog
   };

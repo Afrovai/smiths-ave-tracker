@@ -1,3 +1,11 @@
 # Datos reales de arrendatarios — nunca deben quedar en este repo público.
 apps-script/test/real-snapshot.md
 apps-script/test/test-real-data.js
+apps-script/test/test-calculadora-real.js
+apps-script/test/preview-server.js
+apps-script/test/preview-seed.js
+apps-script/test/build-preview.js
+apps-script/test/test-pagos-real.js
+apps-script/test/test-datos-real.js
+apps-script/Arreglos.gs
+apps-script/test/test-arreglos-real.js

@@ -157,6 +157,65 @@
   .split-box .head span { font-size: 12.5px; font-weight: 700; color: var(--pending); }
   .split-preview { font-size: 13px; color: var(--ink); }
   .split-preview b { font-variant-numeric: tabular-nums; }
+  .secondary-btn {
+    padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--accent);
+    background: var(--card); color: var(--accent); font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+  }
+  .bill-head { font-size: 13px; color: var(--ink); line-height: 1.5; }
+  .bill-head b { font-variant-numeric: tabular-nums; }
+  .bill-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--card); border-radius: var(--radius-sm); overflow: hidden; }
+  .bill-table th { text-align: left; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  .bill-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .bill-table tr:last-child td { border-bottom: none; }
+  .bill-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bill-table .note { display: block; font-size: 11.5px; color: var(--muted); }
+  .bill-table .charge { font-weight: 700; color: var(--accent); }
+  .bill-table input { padding: 5px 6px; font-size: 13px; width: 62px; text-align: right; }
+  .bill-table td:first-child { word-break: break-word; }
+  .bill-table .hint { display: block; font-size: 11.5px; color: var(--pending); margin-top: 3px; }
+  .bill-table .hint a { color: var(--accent); font-weight: 700; }
+  .bill-tramo { font-size: 12.5px; color: var(--ink); padding: 7px 0; border-top: 1px dashed var(--line); }
+  .bill-tramo:first-child { border-top: none; }
+  .bill-tramo .t-head { font-weight: 700; }
+  .bill-tramo .t-sub { color: var(--muted); }
+  .bill-warn { font-size: 12.5px; color: var(--bad); }
+  .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .basket-row .x { color: var(--bad); cursor: pointer; font-weight: 700; padding: 0 6px; }
+  #basketPeople { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  #basketPeople .secondary-btn { padding: 9px 12px; }
+  .pdf-sheet { max-width: 820px; }
+  .pdf-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .pdf-actions a { text-decoration: none; text-align: center; }
+  .pdf-paper { background: #fff; color: #1a1d1b; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px; overflow-x: auto; }
+  .qp-input { display: flex; gap: 8px; }
+  .qp-input input { flex: 1 1 auto; }
+  .qp-input .secondary-btn { flex: 0 0 auto; }
+  .qp-card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border-radius: var(--radius-sm); padding: 12px; }
+  .qp-card .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .qp-card label { font-size: 11px; }
+  .qp-line { font-size: 13px; line-height: 1.45; }
+  .qp-line b { font-variant-numeric: tabular-nums; }
+  .qp-warn { font-size: 12.5px; color: var(--pending); }
+  .qp-cal { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); text-transform: none; letter-spacing: normal; font-weight: 500; color: var(--ink); margin: 0; line-height: 1.45; cursor: pointer; }
+  .qp-cal .note { color: var(--muted); }
+  .qp-card .grid3 input, .qp-card .grid3 select { min-width: 0; }
+  .qp-cal input { width: auto; margin-top: 3px; }
+  .qp-cal .ev { font-weight: 700; }
+  .qp-actions { display: flex; gap: 8px; }
+  .qp-actions button { flex: 1; margin-top: 0; }
+  .tenant-card.inactive { opacity: .82; }
+  .tenant-card .ts-meta { font-size: 12px; color: var(--muted); margin: -4px 0 6px; }
+  .tenant-card .ts-line { font-size: 13px; line-height: 1.5; }
+  .tenant-card .ts-line b { font-variant-numeric: tabular-nums; }
+  .tenant-card .ts-items { font-size: 12px; color: var(--muted); padding-left: 10px; line-height: 1.5; }
+  .tenant-card .late, .tenant-card .pend { color: var(--pending); font-weight: 700; }
+  .tenant-card .note { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .ts-old summary { font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; padding: 6px 0; }
+  .history-item .r.neg { color: var(--bad); }
+  .bond-box { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .bond-box[hidden] { display: none; }
+  .bond-box .bc-row { font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .bill-details summary { font-size: 13px; font-weight: 700; color: var(--pending); cursor: pointer; padding: 4px 0; }
   .toggle-row {
     display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); font-weight: 500;
     text-transform: none; letter-spacing: normal; margin-bottom: 0;
@@ -416,6 +475,16 @@
   <!-- TENANT -->
   <form class="card active" id="form-tenant">
     <div class="link-btn" id="openRoommateBtn">Gestionar arrendatarios (agregar / editar ficha) ›</div>
+    <div class="split-box show quick-pay" id="quickPay">
+      <div class="head"><span>REGISTRAR UN PAGO ESCRIBIENDO</span></div>
+      <div class="qp-input">
+        <input type="text" id="qpText" placeholder="Ej: Ana pagó 600 de renta" autocomplete="off">
+        <button type="button" class="secondary-btn" id="qpGo">Entender</button>
+      </div>
+      <div class="form-note">Ejemplos: "Ana y Beto pagaron 780 de bond en efectivo", "Ana pagó 2 semanas de renta", "Ana pagó las cuentas", "le devolví 16.52 a Beto".</div>
+      <div id="qpResult"></div>
+    </div>
+    <div class="section-title">O anótalo a mano</div>
     <div class="row2">
       <div>
         <label>Fecha</label>
@@ -443,8 +512,9 @@
           <option>Water</option>
           <option>Gas</option>
           <option>Internet</option>
-          <option>Bond Held</option>
-          <option>Refund</option>
+          <option value="Bond Held">Bond Held (bond recibido)</option>
+          <option value="Bond Returned">Bond Returned (bond devuelto)</option>
+          <option value="Refund">Refund (devolución)</option>
           <option>Other</option>
         </select>
       </div>
@@ -562,27 +632,31 @@
 
     <div class="split-box" id="splitBox">
       <div class="head">
-        <span>DIVIDIR CON QUIEN PAGA SERVICIOS</span>
-        <label class="toggle-row"><input type="checkbox" id="autoSplit" checked> Activado</label>
+        <span>CALCULADORA DE LA CUENTA</span>
       </div>
-      <div id="splitManual" class="row2" style="display:none">
+      <div class="row2">
         <div>
-          <label>Inquilino (registro vacío, ingrésalo a mano)</label>
-          <input type="text" id="splitTenant" list="tenantList">
+          <label>Período: desde</label>
+          <input type="date" id="billStart">
         </div>
         <div>
-          <label>% que le corresponde</label>
-          <input type="number" id="splitPct" min="0" max="100" step="1">
+          <label>hasta</label>
+          <input type="date" id="billEnd">
         </div>
       </div>
-      <div id="splitAuto" style="display:none">
-        <label>% del total que corresponde a quienes pagan servicios</label>
-        <input type="number" id="splitPctAuto" min="0" max="100" step="1">
-      </div>
-      <div class="split-preview" id="splitPreviewText"></div>
+      <label class="toggle-row"><input type="checkbox" id="billAlreadyInExpenses"> Este gasto ya está anotado (solo calcular y crear cobros)</label>
+      <button type="button" class="secondary-btn" id="billCalcBtn">Calcular reparto</button>
+      <div id="billResult"></div>
     </div>
 
-    <button type="submit" class="submit">Registrar</button>
+    <div class="split-box" id="basketBox">
+      <div class="head"><span>RESUMEN PARA ENVIAR (PDF)</span></div>
+      <div class="form-note">Cada cuenta que calculas se agrega aquí. El PDF de cada persona junta todas estas cuentas.</div>
+      <div id="basketList"></div>
+      <div id="basketPeople"></div>
+    </div>
+
+    <button type="submit" class="submit" id="expenseSubmit">Registrar</button>
     <div class="banner" id="banner-expense"></div>
 
     <div class="section-title">Totales</div>
@@ -628,7 +702,7 @@
     <label>URL del Web App</label>
     <input type="text" id="cfgUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
     <label>Secreto compartido</label>
-    <input type="text" id="cfgSecret" value="5EGVxQhUJ2RsQ10dFUEkHAuM">
+    <input type="text" id="cfgSecret" value="" placeholder="La clave que te dio el servidor" autocomplete="off">
     <label>Inquilino por defecto para dividir cuentas (Room 2)</label>
     <input type="text" id="cfgDefaultTenant" value="Juan Plata">
     <div class="actions">
@@ -677,20 +751,74 @@
           </select>
         </div>
       </div>
-      <label class="toggle-row"><input type="checkbox" name="paysUtilities" id="rmPaysUtilities"> Paga servicios (luz/agua/gas/internet)</label>
       <div class="row2">
         <div>
-          <label>Bond — monto</label>
+          <label>Fecha de entrada</label>
+          <input type="date" id="rmStartDate">
+        </div>
+        <div>
+          <label>Fecha de salida (si ya se fue)</label>
+          <input type="date" id="rmEndDate">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Personas</label>
+          <select id="rmPersons">
+            <option value="1">1 persona</option>
+            <option value="2">2 (pareja)</option>
+          </select>
+        </div>
+        <div>
+          <label>Cuentas (luz/agua/gas/internet)</label>
+          <select id="rmBillMode">
+            <option>Compartidas</option>
+            <option>Incluidas en la renta</option>
+            <option>Monto fijo</option>
+            <option>Exento</option>
+          </select>
+        </div>
+      </div>
+      <div id="rmFixedRow" style="display:none">
+        <label>Monto fijo por semana, por todas las cuentas ($)</label>
+        <input type="number" id="rmFixedWeekly" step="0.01" min="0" placeholder="Ej: 20">
+      </div>
+      <div class="form-note" id="rmBillModeHelp"></div>
+      <div class="row2">
+        <div>
+          <label>Bond acordado ($)</label>
           <input type="number" name="bondAmount" id="rmBondAmount" step="0.01" min="0">
         </div>
         <div>
-          <label>Bond — fecha</label>
+          <label>Bond — fecha acordada</label>
           <input type="date" name="bondDate" id="rmBondDate">
         </div>
       </div>
-      <div>
-        <label>Bond — detalle</label>
-        <input type="text" name="bondDetail" id="rmBondDetail" placeholder="Ej: 3 semanas de bond">
+      <div class="row2">
+        <div>
+          <label>Bond — detalle</label>
+          <input type="text" name="bondDetail" id="rmBondDetail" placeholder="Ej: 3 semanas de bond">
+        </div>
+        <div>
+          <label>Estado del bond</label>
+          <select id="rmBondStatus">
+            <option value="">Automático</option>
+            <option>Retenido</option>
+            <option>Devuelto</option>
+            <option>Usado</option>
+            <option>Quedado</option>
+          </select>
+        </div>
+      </div>
+      <div class="bond-box" id="rmBondBox" hidden>
+        <div class="bc-row"><b>Cuotas del bond</b><span id="rmBondSummary"></span></div>
+        <div id="rmBondList"></div>
+        <div class="row2">
+          <div><label>Nueva cuota por cobrar ($)</label><input type="number" inputmode="decimal" step="0.01" min="0" id="rmInstAmount"></div>
+          <div><label>Fecha (vacía = por definir)</label><input type="date" id="rmInstDate"></div>
+        </div>
+        <button type="button" class="secondary-btn" id="rmInstAdd">Agregar cuota por cobrar</button>
+        <div class="form-note">Cuando te paguen una cuota, regístralo escribiendo: "Ana y Beto pagaron 780 de bond".</div>
       </div>
       <div>
         <label>Foto de ID</label>
@@ -713,6 +841,18 @@
     <div id="roommateList"><div class="dash-empty">Configura la conexión (⚙) para ver esto.</div></div>
 
     <button type="button" id="roommateClose">Cerrar</button>
+  </div>
+</div>
+
+<div class="overlay" id="pdfOverlay">
+  <div class="sheet pdf-sheet">
+    <div class="pdf-actions">
+      <a class="secondary-btn" id="pdfDownload" hidden>Descargar PDF</a>
+      <a class="secondary-btn" id="pdfDrive" target="_blank" rel="noopener" hidden>Abrir en Drive</a>
+      <button type="button" id="pdfClose">Cerrar</button>
+    </div>
+    <div class="form-note" id="pdfStatus"></div>
+    <div class="pdf-paper" id="pdfPaper"></div>
   </div>
 </div>
 
@@ -828,8 +968,10 @@
     var params = new URLSearchParams(window.location.search);
     var u = params.get('u');
     var s = params.get('s');
-    if (!u || !s) return;
+    if (!s) return;
     var existing = getConfig();
+    // Sin "u" (o con una URL de prueba /dev) se conserva la URL que ya había.
+    if (!u || /\/dev$/.test(u)) u = existing.url || '';
     saveConfig({
       url: u,
       secret: s,
@@ -844,7 +986,7 @@
 
   function openSettings() {
     document.getElementById('cfgUrl').value = cfg.url || '';
-    document.getElementById('cfgSecret').value = cfg.secret || '5EGVxQhUJ2RsQ10dFUEkHAuM';
+    document.getElementById('cfgSecret').value = cfg.secret || '';
     document.getElementById('cfgDefaultTenant').value = cfg.defaultTenant || 'Juan Plata';
     overlay.classList.add('show');
   }
@@ -858,7 +1000,6 @@
     };
     saveConfig(cfg);
     overlay.classList.remove('show');
-    document.getElementById('splitTenant').value = cfg.defaultTenant;
     loadTenantsRegistry();
     loadAllAndRenderActive();
   });
@@ -913,7 +1054,8 @@
   });
 
   // ---- default dates ----
-  var today = new Date().toISOString().slice(0, 10);
+  // Fecha local del teléfono (no UTC: en Perth, antes de las 8 a.m. UTC sigue siendo ayer).
+  var today = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
   document.querySelectorAll('input[name="date"]').forEach(function (i) { i.value = today; });
 
   // ---- registro de arrendatarios (compartido por varias secciones) ----
@@ -947,62 +1089,197 @@
     if (match && match['Pieza']) roomField.value = String(ROOM_TO_NUMBER_JS[match['Pieza']] || '');
   });
 
-  // ---- expense split logic ----
-  var SPLITTABLE = { Electricity: 0.5, Water: 0.5, Gas: 0.5, Internet: 0.5 };
+  // ---- calculadora de cuentas (luz / gas / agua / internet) ----
+  var BILL_TYPES = { Electricity: 'Luz', Gas: 'Gas', Water: 'Agua', Internet: 'Internet' };
   var expenseType = document.getElementById('expenseType');
   var splitBox = document.getElementById('splitBox');
-  var splitManual = document.getElementById('splitManual');
-  var splitAuto = document.getElementById('splitAuto');
-  var splitTenant = document.getElementById('splitTenant');
-  var splitPct = document.getElementById('splitPct');
-  var splitPctAuto = document.getElementById('splitPctAuto');
+  var billStart = document.getElementById('billStart');
+  var billEnd = document.getElementById('billEnd');
+  var billResult = document.getElementById('billResult');
+  var billAlready = document.getElementById('billAlreadyInExpenses');
   var amountInput = document.querySelector('#form-expense input[name="amount"]');
+  var expenseSubmit = document.getElementById('expenseSubmit');
+  var lastBillPreview = null;
+  var manualPaidMemory = {}; // lo escrito a mano en "Ya pagó", por nombre
+  var usedHints = {};        // pagos anteriores ya sumados con "usar"
 
-  function billPayers() {
-    return tenantsRegistry.filter(function (t) { return t['Estado'] === 'Activo' && t['Paga Servicios'] === 'Sí'; });
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
+  // "2026-07-30" -> "30 jul"
+  var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function fechaCorta(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return Number(p[2]) + ' ' + MES[Number(p[1]) - 1];
+  }
+  function personasTxt(n) { return n === 2 ? 'pareja' : (n + ' persona' + (n === 1 ? '' : 's')); }
 
   function updateSplitUI() {
-    var frac = SPLITTABLE[expenseType.value];
-    if (!frac) { splitBox.classList.remove('show'); return; }
-    splitBox.classList.add('show');
-    var payers = billPayers();
-    if (payers.length) {
-      splitAuto.style.display = 'block';
-      splitManual.style.display = 'none';
-      if (!splitPctAuto.value) splitPctAuto.value = Math.round(frac * 100);
-    } else {
-      splitAuto.style.display = 'none';
-      splitManual.style.display = 'grid';
-      if (!splitPct.value) splitPct.value = Math.round(frac * 100);
-      if (!splitTenant.value) splitTenant.value = cfg.defaultTenant || 'Juan Plata';
-    }
-    updateSplitPreview();
+    var isBill = !!BILL_TYPES[expenseType.value];
+    splitBox.classList.toggle('show', isBill);
+    expenseSubmit.textContent = isBill ? 'Guardar gasto y crear cobros' : 'Registrar';
+    if (isBill && expenseType.value === 'Internet' && !amountInput.value) amountInput.value = 90;
+    invalidateBill();
+  }
+  function invalidateBill() { lastBillPreview = null; manualPaidMemory = {}; usedHints = {}; billResult.innerHTML = ''; }
+
+  function billPayload() {
+    billResult.querySelectorAll('input[data-paid]').forEach(function (i) {
+      if (i.value !== '') manualPaidMemory[i.dataset.paid] = Number(i.value);
+      else delete manualPaidMemory[i.dataset.paid];
+    });
+    var manualPaid = Object.assign({}, manualPaidMemory);
+    var f = document.getElementById('form-expense');
+    return {
+      type: expenseType.value, amount: amountInput.value,
+      start: billStart.value, end: billEnd.value,
+      paidDate: f.date.value, paymentMethod: f.paymentMethod.value, detail: f.detail.value,
+      registerExpense: !billAlready.checked, manualPaid: manualPaid
+    };
   }
 
-  function updateSplitPreview() {
-    var amt = Number(amountInput.value || 0);
-    var payers = billPayers();
-    var text;
-    if (payers.length) {
-      var pct = Number(splitPctAuto.value || 0);
-      var totalShare = Math.round(amt * pct) / 100;
-      var perPayer = payers.length ? Math.round((totalShare / payers.length) * 100) / 100 : 0;
-      var names = payers.map(function (p) { return p['Nombre']; }).join(', ');
-      text = 'Se creará un cobro pendiente de $' + perPayer.toFixed(2) + ' para cada uno de: ' + names +
-             ' (total repartido: $' + totalShare.toFixed(2) + ').';
-    } else {
-      var pct2 = Number(splitPct.value || 0);
-      var share = Math.round(amt * pct2) / 100;
-      text = 'Se creará un cobro pendiente de $' + share.toFixed(2) + ' para ' + (splitTenant.value || '—') + '.';
+  function calcBill() {
+    var p = billPayload();
+    if (!(Number(p.amount) > 0) || !p.start || !p.end) {
+      billResult.innerHTML = '<div class="bill-warn">Escribe el monto y las fechas desde/hasta.</div>';
+      return Promise.resolve(null);
     }
-    document.getElementById('splitPreviewText').textContent = text;
+    p.action = 'previewBill';
+    billResult.innerHTML = '<div class="dash-empty">Calculando…</div>';
+    return post(p).then(function (res) {
+      if (!res.ok) { billResult.innerHTML = '<div class="bill-warn">' + esc(res.error || 'Error') + '</div>'; return null; }
+      lastBillPreview = res.split;
+      renderBill(res.split);
+      addToBasket(p, res.split);
+      return res.split;
+    }).catch(function (e) { billResult.innerHTML = '<div class="bill-warn">' + esc(e.message || e) + '</div>'; return null; });
   }
+
+  function renderBill(sp) {
+    var html = '<div class="bill-head">' + esc(sp.typeLabel) + ' <b>' + money(sp.amount) + '</b> del ' +
+      fechaCorta(sp.start) + ' al ' + fechaCorta(sp.end) + ' = <b>' + sp.days + ' días</b> → <b>$' +
+      sp.perDayExact.toFixed(4).replace(/0+$/, '').replace(/\.$/, '') + '</b> por día</div>';
+    (sp.warnings || []).forEach(function (w) { html += '<div class="bill-warn">⚠ ' + esc(w) + '</div>'; });
+
+    html += '<table class="bill-table"><tr><th>Quién</th><th class="num">Le toca</th><th class="num">Ya pagó</th><th class="num">Cobrar</th></tr>';
+    sp.people.forEach(function (p) {
+      var who = esc(p.name) + '<span class="note">' + (p.persons > 1 ? personasTxt(p.persons) + ' · ' : '') + p.days + ' días</span>';
+      if (p.note) who += '<span class="note">' + esc(p.note) + '</span>';
+      var paidCell = '', diffCell = '';
+      if (!p.isOwner) {
+        var manual = manualPaidMemory[p.name];
+        var recorded = Math.round(((p.alreadyPaid || 0) - (manual || 0)) * 100) / 100;
+        if (p.charge > 0 || p.alreadyPaid) {
+          paidCell = '<input type="number" inputmode="decimal" step="0.01" data-paid="' + esc(p.name) + '" placeholder="0" value="' + (manual != null ? manual : '') + '">';
+        }
+        if (recorded) paidCell += '<span class="note">anotado: ' + money(recorded) + '</span>';
+        if (p.alreadyPending) paidCell += '<span class="note">pendiente: ' + money(p.alreadyPending) + '</span>';
+        (p.untaggedPayments || []).forEach(function (u) {
+          var key = p.name + '|' + u.date + '|' + u.amount;
+          if (usedHints[key]) return;
+          who += '<span class="hint">Pagó ' + money(u.amount) + ' el ' + esc(u.date) + (u.detail ? ' (' + esc(u.detail) + ')' : '') +
+            ' <a href="#" data-use-paid="' + esc(p.name) + '" data-amount="' + u.amount + '" data-key="' + esc(key) + '">usar</a></span>';
+        });
+        diffCell = p.diff > 0 ? '<span class="charge">' + money(p.diff) + '</span>'
+          : p.diff < 0 ? '<span class="charge" style="color:var(--bad)">devolver<br>' + money(-p.diff) + '</span>'
+          : '<span class="note">—</span>';
+      }
+      html += '<tr><td>' + who + '</td><td class="num">' + (p.charge > 0 || p.isOwner ? money(p.share) : '<span class="note">' + money(p.share) + '</span>') +
+        '</td><td class="num">' + paidCell + '</td><td class="num">' + diffCell + '</td></tr>';
+    });
+    html += '</table>';
+    html += '<div class="bill-head">Te toca pagar a ti (Nicolás): <b>' + money(sp.nicoPays) + '</b></div>';
+
+    html += '<details class="bill-details"><summary>Ver detalle por tramo (' + sp.tramos.length + ')</summary>';
+    sp.tramos.forEach(function (t) {
+      html += '<div class="bill-tramo"><div class="t-head">' + fechaCorta(t.from) + ' al ' + fechaCorta(t.to) + ' · ' + t.days + ' días · ' + money(t.cost) + '</div>' +
+        '<div class="t-sub">' + t.totalPersons + ' personas en la casa: ' +
+        t.people.map(function (x) { return esc(x.name) + (x.persons > 1 ? ' (2)' : '') + ' ' + money(x.share); }).join(' · ') + '</div></div>';
+    });
+    html += '</details>';
+    html += '<div class="form-note">Si cambias algo en "Ya pagó", toca "Calcular reparto" de nuevo.</div>';
+    billResult.innerHTML = html;
+  }
+
+  // ---- resumen para enviar (PDF por arrendatario) ----
+  var billBasket = []; // { tag, label, payload, people: [{name, charge}] }
+  var basketBox = document.getElementById('basketBox');
+  function addToBasket(payload, sp) {
+    var item = {
+      tag: sp.tag, label: sp.typeLabel + ' ' + money(sp.amount) + ' · ' + fechaCorta(sp.start) + ' al ' + fechaCorta(sp.end),
+      payload: { type: payload.type, amount: payload.amount, start: payload.start, end: payload.end, manualPaid: payload.manualPaid },
+      people: sp.people.filter(function (x) { return !x.isOwner && x.charge > 0; }).map(function (x) { return x.name; })
+    };
+    billBasket = billBasket.filter(function (b) { return b.tag !== item.tag; });
+    billBasket.push(item);
+    renderBasket();
+  }
+  function renderBasket() {
+    basketBox.classList.toggle('show', billBasket.length > 0);
+    document.getElementById('basketList').innerHTML = billBasket.map(function (b, i) {
+      return '<div class="basket-row"><span>' + esc(b.label) + '</span><span class="x" data-rm="' + i + '" title="Quitar">✕</span></div>';
+    }).join('');
+    var names = [];
+    billBasket.forEach(function (b) { b.people.forEach(function (n) { if (names.indexOf(n) === -1) names.push(n); }); });
+    document.getElementById('basketPeople').innerHTML = names.length
+      ? names.map(function (n) { return '<button type="button" class="secondary-btn" data-pdf="' + esc(n) + '">PDF de ' + esc(n) + '</button>'; }).join('')
+      : '<div class="form-note">Nadie tiene que pagar estas cuentas.</div>';
+  }
+  basketBox.addEventListener('click', function (ev) {
+    var rm = ev.target.closest('[data-rm]');
+    if (rm) { billBasket.splice(Number(rm.dataset.rm), 1); renderBasket(); return; }
+    var b = ev.target.closest('[data-pdf]');
+    if (b) makePdf(b.dataset.pdf, b);
+  });
+
+  var pdfOverlay = document.getElementById('pdfOverlay');
+  var pdfDownload = document.getElementById('pdfDownload');
+  var pdfDrive = document.getElementById('pdfDrive');
+  var pdfBlobUrl = null;
+  document.getElementById('pdfClose').addEventListener('click', function () { pdfOverlay.classList.remove('show'); });
+  function makePdf(tenant, btn) {
+    var bills = billBasket.filter(function (b) { return b.people.indexOf(tenant) !== -1; }).map(function (b) { return b.payload; });
+    withLoadingState(btn, 'Armando PDF…', function () {
+      return post({ action: 'statementPdf', tenant: tenant, bills: bills }).then(function (res) {
+        if (!res.ok) { showBanner('banner-expense', false, res.error || 'Error'); return; }
+        document.getElementById('pdfPaper').innerHTML = res.html;
+        if (pdfBlobUrl) { URL.revokeObjectURL(pdfBlobUrl); pdfBlobUrl = null; }
+        pdfDownload.hidden = !res.base64;
+        if (res.base64) {
+          var bin = atob(res.base64), bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          pdfBlobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          pdfDownload.href = pdfBlobUrl;
+          pdfDownload.download = res.fileName || 'Cuentas.pdf';
+        }
+        pdfDrive.hidden = !res.url;
+        if (res.url) pdfDrive.href = res.url;
+        document.getElementById('pdfStatus').textContent = res.url
+          ? 'Guardado en tu Drive, carpeta "10 Smiths Avenue - Cuentas (PDF)". Descárgalo para mandarlo por WhatsApp.'
+          : 'Vista previa del PDF.';
+        pdfOverlay.classList.add('show');
+      }).catch(function (e) { showBanner('banner-expense', false, String(e.message || e)); });
+    });
+  }
+
   expenseType.addEventListener('change', updateSplitUI);
-  amountInput.addEventListener('input', updateSplitPreview);
-  splitPct.addEventListener('input', updateSplitPreview);
-  splitPctAuto.addEventListener('input', updateSplitPreview);
-  splitTenant.addEventListener('input', updateSplitPreview);
+  [amountInput, billStart, billEnd, billAlready].forEach(function (el) { el.addEventListener('input', invalidateBill); });
+  // Cambiar "Ya pagó" obliga a recalcular antes de guardar.
+  billResult.addEventListener('input', function () { lastBillPreview = null; });
+  billResult.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[data-use-paid]');
+    if (!a) return;
+    ev.preventDefault();
+    var input = billResult.querySelector('input[data-paid="' + a.dataset.usePaid + '"]');
+    if (input) { input.value = Math.round(((Number(input.value) || 0) + Number(a.dataset.amount)) * 100) / 100; }
+    usedHints[a.dataset.key] = true;
+    a.remove();
+    calcBill();
+  });
+  document.getElementById('billCalcBtn').addEventListener('click', calcBill);
   updateSplitUI();
 
   // ---- submit handling ----
@@ -1062,26 +1339,31 @@
     ev.preventDefault();
     var f = ev.target;
     var btn = f.querySelector('button[type="submit"]');
-    var usingAutoPayers = billPayers().length > 0;
-    var payload = {
-      action: 'addExpense',
-      date: f.date.value,
-      amount: f.amount.value,
-      paymentMethod: f.paymentMethod.value,
-      type: f.type.value,
-      detail: f.detail.value,
-      autoSplit: splitBox.classList.contains('show') ? document.getElementById('autoSplit').checked : false,
-      splitPct: (usingAutoPayers ? Number(splitPctAuto.value || 0) : Number(splitPct.value || 0)) / 100
-    };
-    if (!usingAutoPayers) payload.splitTenant = splitTenant.value;
+    var resetAll = function () { f.reset(); f.date.value = today; billStart.value = ''; billEnd.value = ''; updateSplitUI(); };
+
+    if (BILL_TYPES[expenseType.value]) {
+      // Cuenta con reparto: primero hay que ver el cálculo; el botón guarda lo que se vio.
+      if (!lastBillPreview) { calcBill(); showBanner('banner-expense', false, 'Revisa el reparto y vuelve a tocar "Guardar".'); return; }
+      var p = billPayload(); p.action = 'saveBill';
+      withLoadingState(btn, 'Guardando…', function () {
+        return post(p).then(function (res) {
+          if (res.ok) {
+            var n = res.created.filter(function (c) { return c.sheet === 'Tenants'; }).length;
+            showBanner('banner-expense', true, (p.registerExpense ? 'Gasto guardado' : 'Listo') + (n ? ' + ' + n + ' cobro' + (n > 1 ? 's' : '') + ' pendiente' + (n > 1 ? 's' : '') : ' (no hacía falta crear cobros)') + '.');
+            resetAll(); loadAllAndRenderActive();
+          } else { showBanner('banner-expense', false, res.error || 'Error'); }
+        }).catch(function (e) { showBanner('banner-expense', false, String(e.message || e)); });
+      });
+      return;
+    }
+
     withLoadingState(btn, 'Guardando…', function () {
-      return post(payload).then(function (res) {
-        if (res.ok) {
-          var extra = res.created.length > 1 ? ' + cobro pendiente creado' : '';
-          showBanner('banner-expense', true, 'Registrado' + extra + '.');
-          f.reset(); f.date.value = today; updateSplitUI();
-          loadAllAndRenderActive();
-        } else { showBanner('banner-expense', false, res.error || 'Error'); }
+      return post({
+        action: 'addExpense', date: f.date.value, amount: f.amount.value,
+        paymentMethod: f.paymentMethod.value, type: f.type.value, detail: f.detail.value
+      }).then(function (res) {
+        if (res.ok) { showBanner('banner-expense', true, 'Registrado.'); resetAll(); loadAllAndRenderActive(); }
+        else { showBanner('banner-expense', false, res.error || 'Error'); }
       }).catch(function (e) { showBanner('banner-expense', false, String(e.message || e)); });
     });
   });
@@ -1115,6 +1397,134 @@
         if (res.ok) { showBanner('banner-landlord', true, 'Registrado.'); f.reset(); f.date.value = today; loadAllAndRenderActive(); }
         else { showBanner('banner-landlord', false, res.error || 'Error'); }
       }).catch(function (e) { showBanner('banner-landlord', false, String(e.message || e)); });
+    });
+  });
+
+  // ---- registrar un pago escribiendo (+ Google Calendar) ----
+  var qpText = document.getElementById('qpText');
+  var qpResult = document.getElementById('qpResult');
+  var qpState = null; // { fields, plan, createEvent, createReminder }
+  var KIND_OPTS = [['Rent', 'Renta'], ['Bills', 'Cuentas'], ['Bond', 'Bond'], ['Refund', 'Devolución (le pagué yo)']];
+  function fechaLarga(iso) { return fechaCorta(iso) + ' ' + iso.slice(0, 4); }
+
+  function qpUnderstand() {
+    var text = qpText.value.trim();
+    if (!text) { qpText.focus(); return; }
+    qpResult.innerHTML = '<div class="dash-empty">Entendiendo…</div>';
+    post({ action: 'parsePayment', text: text, today: today }).then(function (res) {
+      if (!res.ok) { qpResult.innerHTML = '<div class="bill-warn">' + esc(res.error || 'Error') + '</div>'; return; }
+      var g = res.guess;
+      qpState = {
+        fields: { tenant: g.tenant || '', kind: g.kind, amount: g.amount != null ? g.amount : '', method: g.method, date: g.date, periodFrom: '', periodTo: '', durationDays: g.durationDays || '' },
+        guessWarnings: g.warnings || [], plan: res.plan, planError: res.planError, createEvent: null, createReminder: true
+      };
+      if (res.plan && qpState.fields.amount === '' && res.plan.amount != null) qpState.fields.amount = Math.abs(res.plan.amount);
+      renderQp();
+    }).catch(function (e) { qpResult.innerHTML = '<div class="bill-warn">' + esc(e.message || e) + '</div>'; });
+  }
+  document.getElementById('qpGo').addEventListener('click', qpUnderstand);
+  qpText.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); qpUnderstand(); } });
+
+  function qpReplan(keepPeriod) {
+    var f = qpState.fields;
+    var body = { action: 'planPayment', tenant: f.tenant, kind: f.kind, amount: f.amount, method: f.method, date: f.date, durationDays: f.durationDays };
+    if (keepPeriod && f.periodFrom) body.periodFrom = f.periodFrom;
+    if (keepPeriod && f.periodTo) body.periodTo = f.periodTo;
+    return post(body).then(function (res) {
+      qpState.plan = res.ok ? res.plan : null;
+      if (res.ok && res.plan && qpState.fields.amount === '' && res.plan.amount != null) qpState.fields.amount = Math.abs(res.plan.amount);
+      qpState.planError = res.ok ? null : (res.error || 'Error');
+      renderQp();
+    });
+  }
+
+  function opt(v, label, sel) { return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+
+  function renderQp() {
+    var f = qpState.fields, p = qpState.plan;
+    var names = tenantsRegistry.map(function (t) { return t['Nombre']; });
+    var html = '<div class="qp-card">';
+    html += '<div class="qp-line"><b>Esto entendí.</b> Corrige lo que haga falta antes de confirmar.</div>';
+    html += '<div class="grid3">' +
+      '<div><label>Quién</label><select id="qpTenant">' + opt('', '—', f.tenant) + names.map(function (n) { return opt(n, n, f.tenant); }).join('') + '</select></div>' +
+      '<div><label>De qué</label><select id="qpKind">' + KIND_OPTS.map(function (k) { return opt(k[0], k[1], f.kind); }).join('') + '</select></div>' +
+      '<div><label>Monto ($)</label><input type="number" inputmode="decimal" step="0.01" id="qpAmount" value="' + esc(f.amount) + '"></div>' +
+      '<div><label>Cómo</label><select id="qpMethod">' + opt('Transfer', 'Transferencia', f.method) + opt('Cash', 'Efectivo', f.method) + '</select></div>' +
+      '<div><label>Fecha del pago</label><input type="date" id="qpDate" value="' + esc(f.date) + '"></div>' +
+      '</div>';
+    (qpState.guessWarnings || []).concat(p ? p.warnings : []).forEach(function (w) { html += '<div class="qp-warn">⚠ ' + esc(w) + '</div>'; });
+    if (qpState.planError) html += '<div class="bill-warn">' + esc(qpState.planError) + '</div>';
+
+    if (p) {
+      if (p.kind === 'Rent') {
+        html += '<div class="grid3"><div><label>Cubre desde</label><input type="date" id="qpFrom" value="' + p.periodFrom + '"></div>' +
+          '<div><label>hasta</label><input type="date" id="qpTo" value="' + p.periodTo + '"></div></div>';
+        html += '<div class="qp-line">Renta de <b>' + esc(p.tenant) + '</b>: <b>' + money(p.amount) + '</b> cubre <b>' + p.days + ' días</b>, del ' +
+          fechaCorta(p.periodFrom) + ' al ' + fechaCorta(p.periodTo) + '.' +
+          (p.paidUntilBefore ? ' Antes tenía pagado hasta el ' + fechaCorta(p.paidUntilBefore) + '.' : '') + '</div>';
+      }
+      if (p.markPaid.length) {
+        html += '<div class="qp-line"><b>Se marcan como pagados:</b><br>' + p.markPaid.map(function (r) {
+          return '· ' + esc(r.type) + ' ' + money(r.amount) + ' <span class="note">' + esc(r.detail.replace(/\s*\[[^\]]*\]$/, '')) + '</span>';
+        }).join('<br>') + '</div>';
+      }
+      if (p.newRows.length) {
+        html += '<div class="qp-line"><b>Se anota en la planilla:</b><br>' + p.newRows.map(function (r) {
+          return '· ' + esc(r['Type']) + ' ' + money(r['Amount']) + ' · ' + (r['Payment Method'] === 'Cash' ? 'efectivo' : 'transferencia') + ' · ' + esc(r['Detail']);
+        }).join('<br>') + '</div>';
+      }
+      if (p.event) {
+        if (qpState.createEvent == null) qpState.createEvent = !p.event.optional;
+        html += '<label class="qp-cal"><input type="checkbox" id="qpEvent"' + (qpState.createEvent ? ' checked' : '') + '><span>Crear evento en <b>' + esc(p.event.calendar || '¿sin pieza?') + '</b>:<br>' +
+          '<span class="ev">' + esc(p.event.title) + '</span> · ' + (p.event.start === p.event.end ? fechaCorta(p.event.start) : fechaCorta(p.event.start) + ' → ' + fechaCorta(p.event.end)) + ' · todo el día<br>' +
+          '<span class="note">' + esc(p.event.description) + '</span></span></label>';
+      }
+      if (p.reminder) {
+        html += '<label class="qp-cal"><input type="checkbox" id="qpReminder"' + (qpState.createReminder ? ' checked' : '') + '><span>Recordatorio del próximo pago en <b>' + esc(p.reminder.calendar || '') + '</b>:<br>' +
+          '<span class="ev">' + esc(p.reminder.title) + '</span> · ' + fechaLarga(p.reminder.date) + '<br><span class="note">' + esc(p.reminder.description) + '</span></span></label>';
+      }
+    }
+    html += '<div class="qp-actions"><button type="button" class="secondary-btn" id="qpCancel">Cancelar</button>' +
+      '<button type="button" class="submit" id="qpSave"' + (p ? '' : ' disabled') + '>Confirmar y guardar</button></div>';
+    html += '<div class="banner" id="banner-qp"></div></div>';
+    qpResult.innerHTML = html;
+  }
+
+  qpResult.addEventListener('change', function (ev) {
+    if (!qpState) return;
+    var f = qpState.fields, id = ev.target.id;
+    if (id === 'qpEvent') { qpState.createEvent = ev.target.checked; return; }
+    if (id === 'qpReminder') { qpState.createReminder = ev.target.checked; return; }
+    var map = { qpTenant: 'tenant', qpKind: 'kind', qpAmount: 'amount', qpMethod: 'method', qpDate: 'date', qpFrom: 'periodFrom', qpTo: 'periodTo' };
+    if (!map[id]) return;
+    f[map[id]] = ev.target.value;
+    // Si cambia quién, qué o cuánto, el período se vuelve a calcular solo.
+    if (id === 'qpTenant' || id === 'qpKind' || id === 'qpAmount') { f.periodFrom = ''; f.periodTo = ''; qpState.createEvent = null; }
+    // Monto escrito a mano: manda el monto, no la duración que se entendió.
+    if (id === 'qpAmount') f.durationDays = '';
+    // Con duración y otra persona o tipo, el monto se recalcula desde su renta.
+    if ((id === 'qpTenant' || id === 'qpKind') && f.durationDays) f.amount = '';
+    if (id === 'qpFrom') f.periodTo = '';
+    qpState.guessWarnings = [];
+    qpReplan(id === 'qpFrom' || id === 'qpTo');
+  });
+  qpResult.addEventListener('click', function (ev) {
+    if (ev.target.id === 'qpCancel') { qpState = null; qpResult.innerHTML = ''; return; }
+    if (ev.target.id !== 'qpSave' || !qpState || !qpState.plan) return;
+    var f = qpState.fields, p = qpState.plan;
+    var body = { action: 'savePayment', tenant: f.tenant, kind: f.kind, amount: f.amount, method: f.method, date: f.date,
+      periodFrom: p.periodFrom, periodTo: p.periodTo,
+      createEvent: !!(p.event && qpState.createEvent), createReminder: !!(p.reminder && qpState.createReminder) };
+    withLoadingState(ev.target, 'Guardando…', function () {
+      return post(body).then(function (res) {
+        if (!res.ok) { showBanner('banner-qp', false, res.error || 'Error'); return; }
+        var cal = res.created.filter(function (c) { return c.calendar; }).length;
+        qpState = null;
+        qpText.value = '';
+        qpResult.innerHTML = '<div class="banner ok" style="display:block">Guardado' + (cal ? ' + ' + cal + ' evento' + (cal > 1 ? 's' : '') + ' en Calendar' : '') + '.</div>';
+        setTimeout(function () { if (!qpState) qpResult.innerHTML = ''; }, 5000);
+        loadAllAndRenderActive();
+      }).catch(function (e) { showBanner('banner-qp', false, String(e.message || e)); });
     });
   });
 
@@ -1161,8 +1571,64 @@
     });
   }
 
+  // Tipo de cuentas: explicación corta + campo de monto fijo solo cuando aplica.
+  var rmBillMode = document.getElementById('rmBillMode');
+  var BILL_MODE_HELP = {
+    'Compartidas': 'Paga su parte de cada cuenta según los días que vivió en la casa.',
+    'Incluidas en la renta': 'Cuenta en el reparto, pero su parte la pagas tú.',
+    'Monto fijo': 'Paga un monto fijo por semana por todas las cuentas. Ese monto va a la luz: se descuenta de la cuenta de luz y el resto se reparte entre los demás. No entra en gas, agua ni internet.',
+    'Exento': 'Cuenta en el reparto, pero no se le cobra (su parte la pagas tú). Ej: cuando te quedas con su bond.'
+  };
+  function updateBillModeUI() {
+    document.getElementById('rmFixedRow').style.display = rmBillMode.value === 'Monto fijo' ? 'block' : 'none';
+    document.getElementById('rmBillModeHelp').textContent = BILL_MODE_HELP[rmBillMode.value] || '';
+  }
+  rmBillMode.addEventListener('change', updateBillModeUI);
+  updateBillModeUI();
+
+  // "30/07/2026" -> "2026-07-30" (para los campos de fecha)
+  function sheetDateToIso(v) {
+    var m = String(v || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+    if (!m) return '';
+    var y = m[3].length === 2 ? '20' + m[3] : m[3];
+    return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  }
+  function billModeOf(t) {
+    if (t['Tipo Cuentas']) return t['Tipo Cuentas'];
+    return t['Paga Servicios'] === 'Sí' ? 'Compartidas' : 'Incluidas en la renta';
+  }
+
+  // Cuotas del bond de la ficha que se está editando.
+  var rmBondBox = document.getElementById('rmBondBox');
+  var rmBondTenant = null;
+  function showBondBox(name) {
+    rmBondTenant = name;
+    var s = latestSummary && (latestSummary.tenantStatus || []).filter(function (x) { return x.name === name; })[0];
+    if (!s) { rmBondBox.hidden = true; return; }
+    rmBondBox.hidden = false;
+    var b = s.bond;
+    document.getElementById('rmBondSummary').textContent = 'pagado ' + money(b.paid) + (b.agreed ? ' de ' + money(b.agreed) : '');
+    document.getElementById('rmBondList').innerHTML = b.pending.length
+      ? b.pending.map(function (c) { return '<div class="bc-row"><span>Por cobrar: ' + money(c.amount) + '</span><span>' + (c.date ? esc(c.date) : 'pendiente de fijar fecha') + '</span></div>'; }).join('')
+      : '<div class="form-note">Sin cuotas por cobrar.</div>';
+  }
+  document.getElementById('rmInstAdd').addEventListener('click', function (ev) {
+    var amt = document.getElementById('rmInstAmount').value;
+    if (!rmBondTenant || !(Number(amt) > 0)) { showBanner('banner-roommate', false, 'Escribe el monto de la cuota.'); return; }
+    withLoadingState(ev.target, 'Agregando…', function () {
+      return post({ action: 'addBondInstallment', tenant: rmBondTenant, amount: amt, dueDate: document.getElementById('rmInstDate').value }).then(function (res) {
+        if (!res.ok) { showBanner('banner-roommate', false, res.error || 'Error'); return; }
+        document.getElementById('rmInstAmount').value = ''; document.getElementById('rmInstDate').value = '';
+        showBanner('banner-roommate', true, 'Cuota agregada.');
+        return loadAllAndRenderActive().then(function () { showBondBox(rmBondTenant); });
+      });
+    });
+  });
+
   document.getElementById('rmClear').addEventListener('click', function () {
     document.getElementById('form-roommate').reset();
+    rmBondBox.hidden = true; rmBondTenant = null;
+    updateBillModeUI();
     document.getElementById('rmIdPhotoStatus').textContent = '';
     document.getElementById('rmIncomeProofStatus').textContent = '';
   });
@@ -1187,10 +1653,15 @@
           rent: rmRent.value,
           frequency: rmFrequency.value,
           status: document.getElementById('rmStatus').value,
-          paysUtilities: document.getElementById('rmPaysUtilities').checked,
+          startDate: document.getElementById('rmStartDate').value,
+          endDate: document.getElementById('rmEndDate').value,
+          persons: document.getElementById('rmPersons').value,
+          billMode: rmBillMode.value,
+          fixedWeekly: rmBillMode.value === 'Monto fijo' ? document.getElementById('rmFixedWeekly').value : '',
           bondAmount: document.getElementById('rmBondAmount').value,
           bondDate: document.getElementById('rmBondDate').value,
-          bondDetail: document.getElementById('rmBondDetail').value
+          bondDetail: document.getElementById('rmBondDetail').value,
+          bondStatus: document.getElementById('rmBondStatus').value
         };
         if (results[0]) payload.idPhoto = results[0];
         if (results[1]) payload.incomeProof = results[1];
@@ -1199,6 +1670,7 @@
         if (res.ok) {
           showBanner('banner-roommate', true, res.created[0].updated ? 'Ficha actualizada.' : 'Ficha guardada.');
           f.reset();
+          updateBillModeUI();
           statusId.textContent = '';
           statusIncome.textContent = '';
           loadTenantsRegistry();
@@ -1227,8 +1699,10 @@
         if (t['Comprobante Ingreso']) docs += '<a href="' + t['Comprobante Ingreso'] + '" target="_blank" rel="noopener">Ver ingreso</a>';
         return '<div class="roommate-card" data-idx="' + i + '">' +
           '<div class="head"><span class="name">' + t['Nombre'] + (inactive ? ' <span class="status-inactive">(inactivo)</span>' : '') + '</span><span class="room">' + (t['Pieza'] || '') + '</span></div>' +
-          '<div class="meta">$' + (t['Renta'] || '—') + '/semana · ' + (t['Frecuencia'] || '—') + ' · ' + (t['Paga Servicios'] === 'Sí' ? 'Paga servicios' : 'No paga servicios') +
-          (t['Bond Monto'] ? ' · Bond $' + t['Bond Monto'] : '') + '</div>' +
+          '<div class="meta">$' + (t['Renta'] || '—') + '/semana · ' + (t['Frecuencia'] || '—') + ' · ' + (Number(t['Personas']) === 2 ? 'Pareja · ' : '') +
+            'Cuentas: ' + billModeOf(t) + (billModeOf(t) === 'Monto fijo' && t['Monto Fijo Semanal'] ? ' ($' + t['Monto Fijo Semanal'] + '/sem)' : '') +
+            '<br>' + (t['Fecha Inicio'] ? 'Entró ' + t['Fecha Inicio'] : 'Sin fecha de entrada') + (t['Fecha Salida'] ? ' · Salió ' + t['Fecha Salida'] : '') +
+          (t['Bond Monto'] ? ' · Bond acordado $' + t['Bond Monto'] : '') + (t['Bond Estado'] ? ' (' + esc(t['Bond Estado']).toLowerCase() + ')' : '') + '</div>' +
           (docs ? '<div class="profile-docs">' + docs + '</div>' : '') +
           '<div class="delete-btn" data-idx="' + i + '">Eliminar ficha</div>' +
           '</div>';
@@ -1242,7 +1716,15 @@
           rmRent.value = t['Renta'] || '';
           rmFrequency.value = t['Frecuencia'] || '';
           document.getElementById('rmStatus').value = t['Estado'] || 'Activo';
-          document.getElementById('rmPaysUtilities').checked = t['Paga Servicios'] === 'Sí';
+          document.getElementById('rmStartDate').value = sheetDateToIso(t['Fecha Inicio']);
+          document.getElementById('rmEndDate').value = sheetDateToIso(t['Fecha Salida']);
+          document.getElementById('rmPersons').value = String(Number(t['Personas']) || 1);
+          rmBillMode.value = billModeOf(t);
+          document.getElementById('rmFixedWeekly').value = t['Monto Fijo Semanal'] || '';
+          updateBillModeUI();
+          document.getElementById('rmBondDate').value = sheetDateToIso(t['Bond Fecha']);
+          document.getElementById('rmBondStatus').value = t['Bond Estado'] || '';
+          showBondBox(t['Nombre']);
           document.getElementById('rmBondAmount').value = t['Bond Monto'] || '';
           document.getElementById('rmBondDetail').value = t['Bond Detalle'] || '';
         });
@@ -1354,30 +1836,63 @@
     else if (activeTab === 'dashboard') { renderDashboard(); }
   }
 
+  var TYPE_ES = { 'Rent': 'Renta', 'Electricity': 'Luz', 'Water': 'Agua', 'Gas': 'Gas', 'Internet': 'Internet',
+    'Bond Held': 'Bond', 'Bond Returned': 'Bond devuelto', 'Refund': 'Devolución', 'Other': 'Otro' };
+  function typeEs(t) { return TYPE_ES[t] || t || ''; }
+
+  function tenantStatusCard(s) {
+    var b = s.bond;
+    var rentTxt = s.rentPaidUntil
+      ? 'Renta pagada hasta el <b>' + fechaLarga(s.rentPaidUntil) + '</b>' + (s.daysBehind > 0 ? ' · <span class="late">atrasado ' + s.daysBehind + ' día' + (s.daysBehind > 1 ? 's' : '') + '</span>' : (s.active ? ' · al día' : ''))
+      : 'Sin pagos de renta anotados';
+    var lines = '<div class="ts-line">' + rentTxt + '</div>';
+    (s.rentPendingItems || []).forEach(function (p) {
+      lines += '<div class="ts-line">Renta por cobrar: <b class="pend">' + money(p.amount) + '</b> <span class="note">' + esc(p.detail) + '</span></div>';
+    });
+    if (s.billsPending > 0 || s.credit > 0) {
+      lines += '<div class="ts-line">' +
+        (s.billsPending > 0 ? 'Cuentas pendientes: <b class="pend">' + money(s.billsPending) + '</b>' : '') +
+        (s.billsPending > 0 && s.credit > 0 ? ' · ' : '') +
+        (s.credit > 0 ? 'A su favor (le debes): <b>' + money(s.credit) + '</b>' : '') + '</div>';
+      lines += '<div class="ts-items">' + s.pendingItems.map(function (p) {
+        return typeEs(p.type) + ' ' + money(p.amount) + (p.detail ? ' · ' + esc(p.detail) : '');
+      }).join('<br>') + '</div>';
+    } else if (s.active) {
+      lines += '<div class="ts-line">Cuentas: al día</div>';
+    }
+    if (b.agreed || b.paid || b.pending.length) {
+      var bondTxt;
+      if (b.status === 'Quedado') bondTxt = 'Bond: <b>' + money(b.kept) + '</b> · te lo quedaste';
+      else if (b.status === 'Devuelto') bondTxt = 'Bond: <b>' + money(b.returned) + '</b> devuelto';
+      else if (b.status === 'Usado') bondTxt = 'Bond: <b>' + money(b.usedAsRent) + '</b> usado como renta' + (b.returned ? ' · ' + money(b.returned) + ' devuelto' : '');
+      else {
+        bondTxt = 'Bond retenido: <b>' + money(b.held) + '</b>';
+        if (b.agreed && Math.abs(b.agreed - b.paid) > 0.005) bondTxt += ' · pagado ' + money(b.paid) + ' de ' + money(b.agreed) + ' acordado';
+        if (b.returned) bondTxt += ' · ' + money(b.returned) + ' devuelto';
+        if (b.usedAsRent) bondTxt += ' · ' + money(b.usedAsRent) + ' usado en renta';
+      }
+      lines += '<div class="ts-line">' + bondTxt + '</div>';
+      b.pending.forEach(function (c) {
+        lines += '<div class="ts-items">Cuota por cobrar: <b>' + money(c.amount) + '</b> · ' + (c.date ? 'vence el ' + esc(c.date) : '<span class="pend">pendiente de fijar fecha</span>') + '</div>';
+      });
+    }
+    return '<div class="tenant-card' + (s.active ? '' : ' inactive') + '">' +
+      '<div class="head"><span class="name">' + esc(s.name) + (s.persons === 2 ? ' <span class="note">(pareja)</span>' : '') + '</span><span class="room-badge">' + esc(s.room) + '</span></div>' +
+      '<div class="ts-meta">' + (s.rentWeek ? money(s.rentWeek) + '/semana · ' : '') + 'Cuentas: ' + esc(s.billMode) +
+      (s.startDate ? ' · Entró ' + esc(s.startDate) : '') + (s.endDate ? ' · Salió ' + esc(s.endDate) : '') + '</div>' +
+      lines + '</div>';
+  }
+
   function renderTenantSummary() {
     var el = document.getElementById('tenantSummary');
     if (!cfg.url) { el.innerHTML = '<div class="dash-empty">Configura la conexión (⚙) para ver esto.</div>'; return; }
     if (!latestSummary) { el.innerHTML = '<div class="dash-empty">Cargando…</div>'; return; }
-    var active = tenantsRegistry.filter(function (t) { return t['Estado'] === 'Activo'; });
-    if (!active.length) { el.innerHTML = '<div class="dash-empty">Sin arrendatarios registrados — usa "Gestionar arrendatarios" arriba.</div>'; return; }
-    var paidByType = latestSummary.tenants.paidByTypePerTenant || {};
-    var bondByTenant = (latestSummary.bond || {}).byTenant || {};
-    var pendingByTenant = latestSummary.tenants.pendingByTenant || {};
-    el.innerHTML = active.map(function (t) {
-      var name = t['Nombre'];
-      var types = paidByType[name] || {};
-      var bond = bondByTenant[name];
-      var pending = pendingByTenant[name] || 0;
-      var chips = ['Rent', 'Electricity', 'Water', 'Internet', 'Gas'].map(function (ty) {
-        return '<span class="chip">' + ty + ' ' + money(types[ty] || 0) + '</span>';
-      }).join('');
-      return '<div class="tenant-card">' +
-        '<div class="head"><span class="name">' + name + '</span><span class="room-badge">' + (t['Pieza'] || '') + '</span></div>' +
-        '<div class="breakdown">' + chips + '</div>' +
-        (bond != null ? '<div class="auto-row" style="border:none;padding:8px 0 0"><span class="n">Bond a devolver</span><span class="v">' + money(bond) + '</span></div>' : '') +
-        (pending > 0 ? '<div class="pending-line">Pendiente de cobrar: ' + money(pending) + '</div>' : '') +
-        '</div>';
-    }).join('');
+    var all = latestSummary.tenantStatus || [];
+    if (!all.length) { el.innerHTML = '<div class="dash-empty">Sin arrendatarios registrados — usa "Gestionar arrendatarios" arriba.</div>'; return; }
+    var active = all.filter(function (s) { return s.active; });
+    var old = all.filter(function (s) { return !s.active; });
+    el.innerHTML = (active.length ? active.map(tenantStatusCard).join('') : '<div class="dash-empty">No hay arrendatarios activos.</div>') +
+      (old.length ? '<details class="ts-old"><summary>Antiguos (' + old.length + ')</summary>' + old.map(tenantStatusCard).join('') + '</details>' : '');
   }
 
   function renderTenantHistory() {
@@ -1391,10 +1906,11 @@
     el.innerHTML = list.map(function (r, i) {
       var pending = r['Payment Method'] === 'Pending';
       return '<div class="history-item" data-idx="' + i + '">' +
-        '<span class="l">' + (r['Tenant'] || '—') + ' · ' + (r['Date'] || '') + '<br>' + (r['Type'] || '') + '</span>' +
-        '<span class="r' + (pending ? ' pending' : '') + '">' + money(r['Amount']) + '</span>' +
+        '<span class="l">' + esc(r['Tenant'] || '—') + ' · ' + esc(r['Date'] || 'sin fecha') + '<br>' + esc(typeEs(r['Type'])) + '</span>' +
+        '<span class="r' + (pending ? ' pending' : '') + (Number(r['Amount']) < 0 ? ' neg' : '') + '">' + money(r['Amount']) + '</span>' +
         '</div>' +
-        '<div class="history-detail" id="tenantDetail' + i + '">' + (r['Detail'] || 'Sin detalle') + (pending ? ' · Pendiente de pago' : '') +
+        '<div class="history-detail" id="tenantDetail' + i + '">' + esc(r['Detail'] || 'Sin detalle') +
+        (pending ? (Number(r['Amount']) < 0 ? ' · Pendiente: le debes devolver' : ' · Pendiente de pago') : '') +
         '<div class="history-edit-btn" data-idx="' + i + '">Editar / eliminar ›</div></div>';
     }).join('');
     el.querySelectorAll('.history-item').forEach(function (row) {
@@ -1658,7 +2174,7 @@
   // ---- editar / eliminar un registro existente ----
   var TYPE_OPTIONS = {
     'Expenses': ['House', 'Internet', 'Water', 'Electricity', 'Gas', 'Other'],
-    'Tenants': ['Rent', 'Electricity', 'Water', 'Gas', 'Internet', 'Bond Held', 'Refund', 'Other'],
+    'Tenants': ['Rent', 'Electricity', 'Water', 'Gas', 'Internet', 'Bond Held', 'Bond Returned', 'Refund', 'Other'],
     'To Landlord': ['Rent', 'Bond', 'Other']
   };
 

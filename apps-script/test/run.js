@@ -57,7 +57,7 @@ function callDoPost(sandbox, body) {
   return JSON.parse(sandbox.doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
 }
 
-const SECRET = '5EGVxQhUJ2RsQ10dFUEkHAuM';
+const SECRET = 'clave-de-prueba';
 
 // ---------------------------------------------------------------
 section('1. Resumen contra datos sintéticos');
@@ -108,23 +108,33 @@ section('3. Subida de archivo (foto de ID) — no toca Drive real, solo el mock'
 }
 
 // ---------------------------------------------------------------
-section('4. División de cuenta compartida — con y sin gente en el registro');
+section('4. Calculadora de cuentas — reparto por días y por persona');
 {
-  const { sandbox } = freshSandbox();
+  const { ss, sandbox } = freshSandbox();
+  // Ana (pareja, compartidas) vive hasta el 10/08 inclusive; Beto (1 persona,
+  // compartidas) desde el 05/08; Carla (incluidas en la renta) todo el período.
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Ana Test', room: 'Pieza 2', startDate: '2026-01-01', endDate: '2026-08-10', persons: 2, billMode: 'Compartidas' });
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Beto Test', room: 'Pieza 1', startDate: '2026-08-05', persons: 1, billMode: 'Compartidas' });
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Carla Test', room: 'Pieza 1', startDate: '2026-01-01', persons: 1, billMode: 'Incluidas en la renta' });
 
-  const r1 = callDoPost(sandbox, { secret: SECRET, action: 'addExpense', date: '2026-08-09', amount: 200, type: 'Electricity' });
-  check('4a ok (fallback sin registro)', r1.ok === true, r1);
-  check('4a crea 2 registros', r1.created.length === 2, r1.created);
-  check('4a pendiente $100 (50%) para el fallback', r1.created[1].amount === 100);
+  const r = callDoPost(sandbox, { secret: SECRET, action: 'previewBill', type: 'Water', amount: 200, start: '2026-08-01', end: '2026-08-21' });
+  check('4a ok', r.ok === true, r);
+  check('4a 20 días, $10 por día', r.split.days === 20 && r.split.perDay === 10, r.split);
+  const by = {}; r.split.people.forEach((p) => { by[p.name] = p; });
+  // 01-04/08: Nico1+Ana2+Carla1 = 4 personas (4 días) | 05-10/08: +Beto = 5 (6 días) | 11-20/08: Nico+Carla+Beto = 3 (10 días)
+  const ana = 4 * 10 * 2 / 4 + 6 * 10 * 2 / 5;
+  const beto = 6 * 10 / 5 + 10 * 10 / 3;
+  check('4b Ana (pareja) = ' + ana.toFixed(2), by['Ana Test'].charge === Math.round(ana * 100) / 100, by['Ana Test']);
+  check('4c Beto = ' + beto.toFixed(2), by['Beto Test'].charge === Math.round(beto * 100) / 100, by['Beto Test']);
+  check('4d Carla cuenta pero no se le cobra', by['Carla Test'].share > 0 && by['Carla Test'].charge === 0, by['Carla Test']);
+  check('4e 3 tramos', r.split.tramos.length === 3, r.split.tramos);
 
-  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Ana Test', room: 'Pieza 2', paysUtilities: true });
-  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Beto Test', room: 'Pieza 2', paysUtilities: true });
-  callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Carla Test', room: 'Pieza 1', paysUtilities: false });
-
-  const r2 = callDoPost(sandbox, { secret: SECRET, action: 'addExpense', date: '2026-08-09', amount: 200, type: 'Water' });
-  check('4b crea 3 registros (2 personas pagan servicios)', r2.created.length === 3, r2.created);
-  const pend = r2.created.slice(1);
-  check('4b cada pendiente es $50 (100/2)', pend.every((p) => p.amount === 50), pend);
+  const s = callDoPost(sandbox, { secret: SECRET, action: 'saveBill', type: 'Water', amount: 200, start: '2026-08-01', end: '2026-08-21', paidDate: '2026-08-25' });
+  check('4f guarda gasto + 2 cobros pendientes', s.ok && s.created.length === 3, s.created);
+  const again = callDoPost(sandbox, { secret: SECRET, action: 'saveBill', type: 'Water', amount: 200, start: '2026-08-01', end: '2026-08-21', registerExpense: false });
+  check('4g guardar de nuevo no duplica cobros', again.ok && again.created.length === 0, again.created);
+  const simple = callDoPost(sandbox, { secret: SECRET, action: 'addExpense', date: '2026-08-09', amount: 50, type: 'House' });
+  check('4h gasto simple ya no crea cobros', simple.ok && simple.created.length === 1, simple.created);
 }
 
 // ---------------------------------------------------------------
@@ -155,19 +165,23 @@ section('6. Resumen nuevo: renta/servicios pagados por tipo, bond a devolver, re
   check('landlord.expected.sinceDate = 01/01/2026', res1.summary.landlord.expected.sinceDate === '01/01/2026', res1.summary.landlord.expected);
   check('landlord.expected.amount es número >= 0', typeof res1.summary.landlord.expected.amount === 'number' && res1.summary.landlord.expected.amount >= 0);
 
-  // bond a devolver: ficha con Bond Monto 500, luego un Refund de 150 -> quedan 350.
+  // Bond (regla nueva, dic 2026): "Bond Monto" de la ficha es lo ACORDADO;
+  // en mano = bond pagado - devuelto ("Bond Returned") - usado como renta.
   callDoPost(sandbox, { secret: SECRET, action: 'addTenantProfile', name: 'Elena Test', room: 'Pieza 1', bondAmount: 500 });
   const res2a = callDoGet(sandbox, { secret: SECRET, summary: '1' });
-  check('bond.byTenant.Elena Test = 500 antes de cualquier refund', res2a.summary.bond.byTenant['Elena Test'] === 500, res2a.summary.bond);
+  check('bond acordado 500 pero aún no pagado -> en mano 0', res2a.summary.bond.byTenant['Elena Test'] === 0, res2a.summary.bond);
 
-  callDoPost(sandbox, { secret: SECRET, action: 'addTenantPayment', date: '2026-02-01', amount: 150, tenant: 'Elena Test', type: 'Refund' });
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantPayment', date: '2026-01-20', amount: 500, tenant: 'Elena Test', type: 'Bond Held' });
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantPayment', date: '2026-02-01', amount: -150, tenant: 'Elena Test', type: 'Bond Returned' });
   const res2b = callDoGet(sandbox, { secret: SECRET, summary: '1' });
-  check('bond.byTenant.Elena Test = 350 después del refund de 150', res2b.summary.bond.byTenant['Elena Test'] === 350, res2b.summary.bond);
+  check('bond.byTenant.Elena Test = 350 después de devolver 150', res2b.summary.bond.byTenant['Elena Test'] === 350, res2b.summary.bond);
   check('bond.totalHeld incluye los 350 de Elena', res2b.summary.bond.totalHeld >= 350, res2b.summary.bond);
+  // Una devolución de cuentas ("Refund") ya NO descuenta del bond.
+  callDoPost(sandbox, { secret: SECRET, action: 'addTenantPayment', date: '2026-02-02', amount: -20, tenant: 'Elena Test', type: 'Refund' });
+  check('un Refund de cuentas no toca el bond', callDoGet(sandbox, { secret: SECRET, summary: '1' }).summary.bond.byTenant['Elena Test'] === 350);
 
   // Pagar renta con Método de pago "Bond" (usar el bond en mano en vez de
-  // plata nueva) también debe descontar del bond a devolver, igual que un
-  // Refund -> quedan 350 - 200 = 150.
+  // plata nueva) descuenta del bond -> quedan 350 - 200 = 150.
   callDoPost(sandbox, { secret: SECRET, action: 'addTenantPayment', date: '2026-02-08', amount: 200, tenant: 'Elena Test', type: 'Rent', paymentMethod: 'Bond' });
   const res2c = callDoGet(sandbox, { secret: SECRET, summary: '1' });
   check('bond.byTenant.Elena Test = 150 después de pagar renta con el bond', res2c.summary.bond.byTenant['Elena Test'] === 150, res2c.summary.bond);
@@ -470,7 +484,27 @@ section('16. Margen neto sin bond — el bond no debe distorsionar el flujo de c
   const res = callDoGet(sandbox, { secret: SECRET, summary: '1' });
   const bp = res.summary.bigPicture;
   check('margenNeto (con bond) = 300 (1500 - 1100 - 100)', bp.margenNeto === 300, bp);
-  check('margenNetoSinBond = 100 (1000 - 800 - 100, el bond no debe aparecer)', bp.margenNetoSinBond === 100, bp);
+  // El KPI "margen sin bond" se reemplazó (nov 2026) por "gasto propio sin
+  // bond" = renta al arrendador (sin bond) + gastos - cuentas ya pagadas por
+  // arrendatarios = 800 + 100 - 0 = 900.
+  check('gastoPropioSinBond = 900 (800 renta + 100 gastos, sin bond)', bp.gastoPropioSinBond === 900, bp);
+}
+
+// ---------------------------------------------------------------
+section('Clave en Script Properties');
+{
+  const { sandbox } = freshSandbox();
+  check('clave correcta: ok', callDoGet(sandbox, { secret: SECRET, tenants: '1' }).ok === true);
+  check('clave incorrecta: no autorizado', callDoGet(sandbox, { secret: 'otra', tenants: '1' }).error === 'No autorizado');
+  check('sin clave: no autorizado', callDoPost(sandbox, { action: 'addExpense', date: '2026-01-01', amount: 1, type: 'House' }).error === 'No autorizado');
+  const msg = sandbox.generarClaveNueva();
+  const nueva = msg.match(/[?&]s=([A-Za-z0-9]+)/)[1];
+  check('generarClaveNueva crea una clave de 32 caracteres', nueva.length === 32, nueva);
+  check('sin EXEC_URL: el link trae solo la clave', msg.includes('https://afrovai.github.io/smiths-ave-tracker/?s='), msg);
+  check('la clave vieja deja de servir', callDoGet(sandbox, { secret: SECRET, tenants: '1' }).ok === false);
+  check('la nueva sirve', callDoGet(sandbox, { secret: nueva, tenants: '1' }).ok === true);
+  const sinClave = loadCode(buildSandbox(new MockSpreadsheet(), { scriptProperties: {} }));
+  check('servidor sin clave configurada avisa', /Falta configurar la clave/.test(JSON.parse(sinClave.doGet({ parameter: { secret: 'x' } }).getContent()).error));
 }
 
 // ---------------------------------------------------------------
